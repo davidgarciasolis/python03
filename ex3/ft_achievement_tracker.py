@@ -2,7 +2,7 @@
 import random
 
 
-def gen_player_achievements() -> set:
+def gen_player_achievements() -> set[str]:
     achievements_pool = [
         "First Blood",
         "Monster Slayer",
@@ -42,13 +42,13 @@ def main() -> None:
         commun_achievements = achievement.intersection(commun_achievements)
     print(f"Common achievement: {commun_achievements}\n")
     for player, achievements in players.items():
-        others = set()
+        achievemen_others: set[str] = set()
 
         for other_player, other_achievements in players.items():
             if other_player != player:
-                others |= other_achievements
+                achievemen_others = achievemen_others.union(other_achievements)
 
-        unique = achievements - others
+        unique = achievements - achievemen_others
         print(f"Only {player} has: {unique}")
     print("")
     for player, achievements in players.items():

@@ -10,11 +10,13 @@ def get_player_pos() -> tuple[float, float, float]:
             response = input("Enter new coordinates as floats "
                              "in format 'x,y,z': ")
             list_string = response.split(",")
-            if (len(list_string) == 2):
+            if (len(list_string) == 3):
+                for word in list_string:
+                    list_float.append(float(word))
+                return (list_float[0], list_float[1], list_float[2])
+            else:
                 raise Exception
-            for word in list_string:
-                list_float.append(float(word))
-            return (list_float[0], list_float[1], list_float[2])
+
         except Exception:
             print("Invalid syntax")
 

@@ -11,7 +11,9 @@ def gen_event() -> Generator[tuple[str, str], None, None]:
         yield (random.choice(players), random.choice(actions))
 
 
-def consume_event(list_event: list) -> Generator[tuple[str, str], None, None]:
+def consume_event(
+        list_event: list[tuple[str, str]]
+        ) -> Generator[tuple[str, str], None, None]:
     while list_event:
         indice = random.randrange(len(list_event))
         yield list_event.pop(indice)
